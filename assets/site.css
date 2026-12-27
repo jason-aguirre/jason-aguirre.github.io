@@ -199,29 +199,44 @@ p, ul, ol, dl, figure, address, blockquote { margin: 0; }
 .motion .scroll-cue::after { animation: cue 2.2s ease-in-out infinite; }
 @keyframes cue { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(0.8rem); opacity: 0; } }
 
-/* River network drawn over the home header */
+/* Animated map of the study streams over the home header.
+   Order of events: small streams (s1), then larger ones (s2, s3) draw from their headwaters down
+   to the USGS gage sites (dots); then the Allegheny and Monongahela (river-in) flow to the Point
+   and the Ohio (river-out) carries it all away. */
 .hero-net {
-  position: absolute; right: -3rem; top: 4rem; bottom: 0; z-index: -1;
-  width: min(70vw, 64rem); height: auto;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 35%);
-          mask-image: linear-gradient(to right, transparent 0%, #000 35%);
+  position: absolute; right: -1rem; top: 3.5rem; bottom: 0; z-index: -1;
+  width: min(72vw, 66rem); height: auto;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 24%);
+          mask-image: linear-gradient(to right, transparent 0%, #000 24%);
   pointer-events: none;
 }
 .hero-net path { fill: none; stroke: var(--hero-ink); stroke-linecap: round; stroke-linejoin: round; }
-.hero-net .o4 { stroke-width: 3.4; opacity: .62; }
-.hero-net .o3 { stroke-width: 2.2; opacity: .5; }
-.hero-net .o2 { stroke-width: 1.4; opacity: .38; }
-.hero-net .o1 { stroke-width: 0.9; opacity: .26; }
-.motion .hero-net path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: flow 1.2s var(--ease) forwards; }
-.motion .hero-net .o1 { animation-delay: .5s; }
-.motion .hero-net .o2 { animation-delay: .85s; }
-.motion .hero-net .o3 { animation-delay: 1.2s; }
-.motion .hero-net .o4 { animation-delay: 1.55s; animation-duration: 1.4s; }
+.hero-net .s1 { stroke-width: 1.3; opacity: .5; }
+.hero-net .s2 { stroke-width: 1.8; opacity: .65; }
+.hero-net .s3 { stroke-width: 2.4; opacity: .8; }
+.hero-net .river { stroke-width: 5.5; opacity: .45; }
+.hero-net .gage { fill: #E8D96A; stroke: rgba(var(--hero-shade), .7); stroke-width: 1.5; }
+/* Dash longer than the gap keeps round line ends from showing as stray dots before they draw */
+.motion .hero-net path { stroke-dasharray: 1 2; stroke-dashoffset: 1; animation: flow 1.1s var(--ease) forwards; }
+.motion .hero-net .s1 { animation-delay: .4s; }
+.motion .hero-net .s2 { animation-delay: .8s; }
+.motion .hero-net .s3 { animation-delay: 1.2s; }
+.motion .hero-net .river-in { animation-delay: 1.7s; animation-duration: 1.6s; }
+.motion .hero-net .river-out { animation-delay: 2.8s; animation-duration: 1.5s; }
+.motion .hero-net .gage { opacity: 0; transform-box: fill-box; transform-origin: center; animation: gage .6s var(--ease) 1.9s forwards; }
 @keyframes flow { to { stroke-dashoffset: 0; } }
+@keyframes gage { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+.hero-map-note {
+  position: absolute; right: var(--gutter); bottom: 1.4rem; max-width: 21rem; margin: 0;
+  font-family: var(--sans); font-size: 0.8rem; line-height: 1.4; text-align: right;
+  color: var(--hero-ink); opacity: .78;
+}
+.motion .is-in .hero-map-note[data-hero-fade] { opacity: .78; }
 
 @media (max-width: 640px) {
-  .hero-net { width: 140%; right: -30%; top: 3.5rem; bottom: auto; opacity: .7; }
+  .hero-net { width: 135%; right: -22%; top: 3.75rem; bottom: auto; opacity: .8; }
   .scroll-cue { display: none; }
+  .hero-map-note { display: none; }
 }
 
 /* ---------- Motion: headings, header text, reveals ---------- */
@@ -475,6 +490,7 @@ p, ul, ol, dl, figure, address, blockquote { margin: 0; }
 .testimonial { border-top: 2px solid var(--river-line); padding-top: 1.4rem; }
 .testimonial blockquote p { font-size: 1.25rem; line-height: 1.55; font-style: italic; }
 .testimonial figcaption { font-family: var(--sans); font-size: 0.95rem; color: var(--ink-soft); margin-top: 1rem; }
+.testimonials-source { font-family: var(--sans); font-size: 0.85rem; color: var(--ink-soft); margin-top: 2.75rem; }
 
 /* ---------- Click-to-play video (loads YouTube only when played) ---------- */
 .video-embed { position: relative; aspect-ratio: 16 / 9; background: var(--band); border-radius: 2px; overflow: hidden; }

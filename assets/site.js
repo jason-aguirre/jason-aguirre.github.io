@@ -9,7 +9,7 @@
      After you sign up at goatcounter.com, put your code between the quotes.
      Example: if your dashboard is https://jasonaguirre.goatcounter.com, use "jasonaguirre".
      Leave it empty to keep stats off. */
-  var GOATCOUNTER_CODE = "";
+  var GOATCOUNTER_CODE = "jason-aguirre";
 
   window.__siteReady = true;
   var root = document.documentElement;

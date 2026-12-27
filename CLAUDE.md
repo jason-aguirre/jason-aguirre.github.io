@@ -15,12 +15,12 @@ This is Jason Aguirre's personal academic website. Jason is an aquatic ecologist
 - `404.html` uses paths that start with `/` (like `/assets/site.css`) because GitHub Pages serves it at any broken address. Keep those.
 
 ## Page building blocks
-- **Header (`.hero`)**: a photo in `.hero-media`, a `.hero-shade` overlay and `.hero-content` with the `h1`. The home page adds `.hero-home` and the decorative river network SVG (don't edit its paths).
+- **Header (`.hero`)**: a photo in `.hero-media`, a `.hero-shade` overlay and `.hero-content` with the `h1`. The home page adds `.hero-home` and an animated map (`.hero-net`) traced from Jason's study-area map: the Urban Stream Team's streams (classes `s1` to `s3` by stream order), USGS gage sites (`.gage`) and the Allegheny, Monongahela and Ohio (`.river-in`, `.river-out`). Don't edit its paths; its look and timing are in `site.css` under `.hero-net`, and its caption is `.hero-map-note` in `index.html`. `assets/stream-network.svg` is a still copy used as a background on dark bands.
 - **Header without a photo**: give `.hero-media` a `data-optional` attribute and no `data-fallback`. Until the photo exists, the header shows the dark band with the river graphic. `.hero-short` makes a header shorter.
 - **Background video**: inside `.hero-media`, add a `<video class="hero-video" muted loop playsinline preload="none" aria-hidden="true">` with `<source>` tags (local `.mov` files first, with no `type` so browsers test them), plus a `<button class="video-toggle" type="button" hidden>Pause video</button>` inside `.hero`. Copy the pattern from `near.html`. The photo in `.hero-media` stays as the still image.
 - **Sections**: `section.section > .wrap`. Layout helpers: `.split` (text and photo side by side), `.split-flip`, `.columns`, `.band` (dark band with the river graphic), `.statement` (large text).
 - **Repeating items**: portfolio project = copy one `article.project`; paper = copy one `article.pub` (newest first); talk or award = an `li` in `.dated`, newest first; education or research path = an `li` in `.timeline`, newest first; outreach, roles and organizations = an `li` in `.rows`; courses = an `li` in `.course-list`; skills = an `li` in `.skills` or `.ticks`; home page links = an `a.panel` in `.panels` (the grid is laid out for six).
-- **Testimonials**: `#testimonials` on `teaching.html` has the `hidden` attribute until Jason supplies quotes. When adding real quotes, replace the examples and remove `hidden`. Use names only if Jason says he has permission.
+- **Testimonials**: `#testimonials` on `teaching.html`. Current quotes are word for word from Jason's anonymous OMET teaching surveys; keep any new ones verbatim (trimming whole sentences is fine) and don't alter the survey summary numbers without the reports. Name a person only if Jason says he has permission.
 - **YouTube videos**: `.video-embed` with `data-youtube="VIDEO_ID"` shows a still and loads YouTube's privacy-enhanced player only when someone presses play. Copy the pattern from `portfolio.html`.
 - **Call to action**: every page except Contact and Home ends with the "Want to collaborate?" `.band`.
 
@@ -40,6 +40,9 @@ This is Jason Aguirre's personal academic website. Jason is an aquatic ecologist
 
 ## Visitor stats
 - GoatCounter is set by `GOATCOUNTER_CODE` at the top of `assets/site.js`. Empty means off.
+
+## Facts to keep consistent
+- The Urban Stream Team's six streams: Nine Mile Run, Lowries Run, Streets Run, Saw Mill Run, Girty's Run and Tom's Run.
 
 ## Writing
 - First person, plain language, sentence case.

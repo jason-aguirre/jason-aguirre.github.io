@@ -11,7 +11,7 @@ A multipage site with photo and video headers, moving text and a river network t
 | `about.html` | Bio, education, leadership and where you've worked |
 | `near.html` | Your Northeast Aquatic Research page (linked from About) |
 | `publications.html` | Publications, presentations, awards and your research path |
-| `teaching.html` | Courses, mentoring, testimonials (hidden until you add some) and outreach |
+| `teaching.html` | Courses, student testimonials, mentoring and outreach |
 | `portfolio.html` | Projects, starting with River Wars (Data Jam 2015) |
 | `contact.html` | Email, office and social links |
 | `404.html` | Shown when someone follows a broken link |
@@ -81,16 +81,11 @@ Two things to check:
 
 The videos play muted and looping, with a **Pause video** button. Visitors whose devices ask for reduced motion or data saving see the still photo instead. To add a video to another page header, ask Claude.
 
-## Add teaching testimonials
+## Teaching testimonials
 
-The Teaching page has a "What students say" section that stays hidden until you add quotes.
+The Teaching page's "What students say" section shows six comments, word for word, from your anonymous Fall 2025 OMET surveys for Ecosystem Ecology, plus a one-sentence summary of your ratings.
 
-1. On GitHub, open `teaching.html` and click the pencil icon.
-2. Search for `What students say`. Replace the example quotes and captions just below it with real ones. Copy a whole `<figure class="testimonial">` block to add more.
-3. A few lines above, find `<section class="section" id="testimonials"` and delete the word `hidden` from that line.
-4. Click **Commit changes**.
-
-Or send the quotes to Claude and ask it to add them. For captions, a role and course work well ("Student, Wetland Ecology, Fall 2025"). Use someone's name only with their permission.
+To add more, open `teaching.html` on GitHub, click the pencil icon, search for `What students say`, and copy a whole `<figure class="testimonial">` block. Or send Claude the new survey reports and ask it to pick a few. For quotes from people you can name (like advisees or faculty), use their name only with their permission.
 
 ## Turn on visitor stats
 
@@ -103,15 +98,20 @@ GitHub Pages doesn't report visitors, so the site is set up for GoatCounter, a f
 
 Visitors who use ad or tracker blockers won't be counted, so treat the numbers as a floor.
 
+## The home page map
+
+The home page header animates a map of the Urban Stream Team's study streams, traced from your study-area map. Streams draw from their headwaters down to the USGS gage sites (the yellow dots), then the Allegheny and Monongahela flow to the Point and the Ohio carries it on. The same map, without motion, is the faint background on the dark bands throughout the site.
+
+To change its colors, line widths, placement or timing, open `assets/site.css` and search for `hero-net`; each setting is labeled. The caption at the bottom right is in `index.html` (search for `hero-map-note`).
+
 ## Please check these
 
 - **Headline.** I used "Aquatic ecologist and PhD student."
 - **Guppies.** The old bio said "dreaming of having taking care of his pet guppies." I kept "taking care of my pet guppies."
-- **SFS 2026 talk.** Your CV lists it under the 2026 meeting but with June 2025 dates. The site says 2026.
 - **Department name.** The site uses "Geology and Environmental Sciences," as most of your CV does. Pitt's own pages may use "Geology and Environmental Science."
 - **Building name.** The Contact page keeps your old "Space Research Coordinate Center." Pitt's name may be "Space Research Coordination Center."
 - **Photo descriptions.** I couldn't see your photos, so their descriptions for screen readers are generic.
-- **More links.** `contact.html` has spots ready for LinkedIn, ORCID and Google Scholar.
+- **More links.** LinkedIn is on the Contact page and in the footer. `contact.html` also has spots ready for ORCID and Google Scholar.
 - **Contact form.** GitHub Pages can't process forms, so the site uses email links. A form service such as Formspree can add one later.
 
 ## Editing with AI

@@ -8,9 +8,11 @@ A multipage site with photo and video headers, moving text and a river network t
 |---|---|
 | `index.html` | Home page, with links out to every other page |
 | `current-projects.html` | Your PhD research |
-| `about.html` | Bio, education, outreach and where you've worked |
+| `about.html` | Bio, education, leadership and where you've worked |
 | `near.html` | Your Northeast Aquatic Research page (linked from About) |
-| `portfolio.html` | Projects, starting with Data Jam 2015 |
+| `publications.html` | Publications, presentations, awards and your research path |
+| `teaching.html` | Courses, mentoring, testimonials (hidden until you add some) and outreach |
+| `portfolio.html` | Projects, starting with River Wars (Data Jam 2015) |
 | `contact.html` | Email, office and social links |
 | `404.html` | Shown when someone follows a broken link |
 | `assets/` | The shared design (`site.css`), behavior (`site.js`) and river graphic. **Required:** without it the pages lose their design. |
@@ -42,7 +44,21 @@ Until you add these files, the site borrows the copies still on your Wix site. T
 | `images/near-fieldwork.png` | NEAR and Current Projects pages | https://static.wixstatic.com/media/7b3f19_73d32a11cf2842bfa203badd5aae6a5f~mv2.png |
 | `images/near-poster.jpg` | NEAR header (shown before the video plays) and About page | https://static.wixstatic.com/media/7b3f19_97680c6bc9364fefb454675d0864e9d3f000.jpg |
 | `images/contact-poster.jpg` | Contact header (shown before the video plays) and home page link | https://static.wixstatic.com/media/7b3f19_e8bffc1016b4455983d26d2c620d85fff000.jpg |
-| `images/data-jam.jpg` | Portfolio | https://static.wixstatic.com/media/60fa2d3a-b544-46ae-9643-165cb3857c7d/v1/fill/w_1576,h_1314,al_c/60fa2d3a-b544-46ae-9643-165cb3857c7d |
+
+
+### New photos you can add (optional)
+
+These spots stay hidden until you add a photo, so nothing looks unfinished in the meantime.
+
+| File to add | Where it appears |
+|---|---|
+| `images/urban-stream-team.jpg` | Current Projects, next to the Urban Stream Team (landscape) |
+| `images/mentoring.jpg` | Teaching, next to Mentoring (portrait) |
+| `images/publications.jpg` | Publications header and its home page link (wide landscape) |
+| `images/teaching.jpg` | Teaching header and its home page link (wide landscape) |
+| `images/data-jam.jpg` | Portfolio, as the River Wars video still. Without it, the site uses YouTube's thumbnail. |
+
+When you add one, update its description for screen readers in the page (or ask Claude to).
 
 Tips:
 - Use .jpg or .png files. iPhone .heic photos won't display in most browsers; on a Mac, open one in Preview and choose **File > Export** with the format set to JPEG.
@@ -52,18 +68,29 @@ Tips:
 
 ## Add your videos
 
-From the file names, your Wix Contact and NEAR pages used background videos you uploaded. Download them from your Wix dashboard's media library and save them as:
+Save your Wix background videos (from your Wix dashboard's media library) as:
 
-- `videos/near.mp4` (NEAR page header)
-- `videos/contact.mp4` (Contact page header)
+- `videos/near.mov` (NEAR page header)
+- `videos/contact.mov` (Contact page header)
 
 Until then, the site tries to play the copies on Wix and shows the still photo if it can't.
 
-Keep each video small so pages load quickly: a 10 to 20 second loop, no sound, 1080p or 720p, ideally under 10 MB. The free app HandBrake can shrink a video; its "Fast 720p30" preset works well. GitHub rejects any file over 100 MB, and the upload page takes files up to 25 MB.
+Two things to check:
+- **Format.** Safari plays most .mov files, but Chrome and Firefox only play .mov files that use the common H.264 format. iPhone videos are often saved in a newer format (HEVC) that won't play there. If a video plays in Safari but not Chrome, re-export it as H.264. On a Mac, open it in QuickTime Player and choose **File > Export As > 1080p**, then pick **Greater Compatibility (H.264)**.
+- **Size.** Keep each video to a 10 to 20 second loop with no sound, ideally under 10 MB. GitHub's upload page takes files up to 25 MB.
 
-Your old About page used a Wix stock video, which is generally licensed only for Wix sites, so it isn't included. To add a video to any page header (yours or a free clip from a site like Pexels), ask Claude.
+The videos play muted and looping, with a **Pause video** button. Visitors whose devices ask for reduced motion or data saving see the still photo instead. To add a video to another page header, ask Claude.
 
-The videos play muted and looping, with a **Pause video** button. Visitors whose devices ask for reduced motion or data saving see the still photo instead.
+## Add teaching testimonials
+
+The Teaching page has a "What students say" section that stays hidden until you add quotes.
+
+1. On GitHub, open `teaching.html` and click the pencil icon.
+2. Search for `What students say`. Replace the example quotes and captions just below it with real ones. Copy a whole `<figure class="testimonial">` block to add more.
+3. A few lines above, find `<section class="section" id="testimonials"` and delete the word `hidden` from that line.
+4. Click **Commit changes**.
+
+Or send the quotes to Claude and ask it to add them. For captions, a role and course work well ("Student, Wetland Ecology, Fall 2025"). Use someone's name only with their permission.
 
 ## Turn on visitor stats
 
@@ -78,28 +105,27 @@ Visitors who use ad or tracker blockers won't be counted, so treat the numbers a
 
 ## Please check these
 
-- **Headline.** I used "Aquatic ecologist and PhD student." The old site said "Environmental Scientist" on the home page and "aspiring aquatic ecologist" on About.
+- **Headline.** I used "Aquatic ecologist and PhD student."
 - **Guppies.** The old bio said "dreaming of having taking care of his pet guppies." I kept "taking care of my pet guppies."
-- **Years.** Add the years for your post-baccalaureate program and your Binghamton degree (see the comments in `about.html`).
-- **Clearwater and Teatown.** Add their full names, your roles and the years on the About page. The old About page also had a fourth employer logo with no name.
-- **Official names.** I kept your wording for "Geology and Environmental Sciences" and "Space Research Coordinate Center." Pitt's own pages may use "Geology and Environmental Science" and "Space Research Coordination Center."
-- **Home Run Against Drugs.** The old site wrote "Home Run Against Drug's," so check the exact name.
+- **SFS 2026 talk.** Your CV lists it under the 2026 meeting but with June 2025 dates. The site says 2026.
+- **Department name.** The site uses "Geology and Environmental Sciences," as most of your CV does. Pitt's own pages may use "Geology and Environmental Science."
+- **Building name.** The Contact page keeps your old "Space Research Coordinate Center." Pitt's name may be "Space Research Coordination Center."
 - **Photo descriptions.** I couldn't see your photos, so their descriptions for screen readers are generic.
-- **More links.** `contact.html` has spots ready for LinkedIn, ORCID and Google Scholar, and `index.html` can take a CV download.
+- **More links.** `contact.html` has spots ready for LinkedIn, ORCID and Google Scholar.
 - **Contact form.** GitHub Pages can't process forms, so the site uses email links. A form service such as Formspree can add one later.
 
 ## Editing with AI
 
 Describe the change in plain words. With a Claude chat, upload the files involved (for a design change, include `assets/site.css`) and upload the updated files back to GitHub. With Claude Code, open your repository folder and ask; `CLAUDE.md` tells it how the site is organized.
 
-Example requests: "Add a Publications page and link it in the menu." "Add my SFS 2026 poster to the portfolio." "Use my new video in the Current Projects header."
+Example requests: "Add my new paper to the Publications page." "Add these three student quotes to the Teaching page." "Use my new video in the Current Projects header."
 
 ## Switching over from Wix
 
 1. Add your photos and videos (above), then check the live site: right-click a photo and choose **Open image in new tab**. The address should start with your github.io address, not `static.wixstatic.com`.
 2. Update your Instagram link-in-bio and anywhere else you've shared the Wix link.
 3. Unpublish the Wix site from a computer: open it in the Wix Editor, click **Site > Unpublish Site**, then confirm.
-4. Ask Claude to remove the Wix backup links (`data-fallback` and the Wix video sources) from the pages.
+4. Ask Claude to remove the Wix backup links (the `data-fallback` attributes that point to Wix, and the Wix video sources) from the pages.
 
 ## Using your own domain (optional)
 

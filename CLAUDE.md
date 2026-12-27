@@ -5,7 +5,8 @@ This is Jason Aguirre's personal academic website. Jason is an aquatic ecologist
 ## How the site works
 - It's a static multipage site: plain HTML pages, one shared stylesheet (`assets/site.css`) and one shared script (`assets/site.js`). There's no build step and no framework. Keep it that way unless Jason asks otherwise.
 - It's hosted on GitHub Pages from the `main` branch root. Pushing to `main` publishes the site within a minute or two.
-- Pages: `index.html` (home), `current-projects.html`, `about.html`, `near.html` (linked from About and Current Projects, not in the menu), `portfolio.html`, `contact.html` and `404.html`.
+- Pages: `index.html` (home), `current-projects.html`, `publications.html`, `teaching.html`, `about.html`, `near.html` (linked from About and Current Projects, not in the menu), `portfolio.html`, `contact.html` and `404.html`.
+- The menu switches to a full-screen version below 980px wide. If you add menu links, check that the desktop menu still fits on one line.
 - Photos live in `images/` and videos in `videos/`. `README.md` lists which file goes where.
 
 ## Shared parts are repeated on every page
@@ -15,9 +16,12 @@ This is Jason Aguirre's personal academic website. Jason is an aquatic ecologist
 
 ## Page building blocks
 - **Header (`.hero`)**: a photo in `.hero-media`, a `.hero-shade` overlay and `.hero-content` with the `h1`. The home page adds `.hero-home` and the decorative river network SVG (don't edit its paths).
-- **Background video**: inside `.hero-media`, add a `<video class="hero-video" muted loop playsinline preload="none" aria-hidden="true">` with `<source>` tags, plus a `<button class="video-toggle" type="button" hidden>Pause video</button>` inside `.hero`. Copy the pattern from `near.html`. The photo in `.hero-media` stays as the still image.
+- **Header without a photo**: give `.hero-media` a `data-optional` attribute and no `data-fallback`. Until the photo exists, the header shows the dark band with the river graphic. `.hero-short` makes a header shorter.
+- **Background video**: inside `.hero-media`, add a `<video class="hero-video" muted loop playsinline preload="none" aria-hidden="true">` with `<source>` tags (local `.mov` files first, with no `type` so browsers test them), plus a `<button class="video-toggle" type="button" hidden>Pause video</button>` inside `.hero`. Copy the pattern from `near.html`. The photo in `.hero-media` stays as the still image.
 - **Sections**: `section.section > .wrap`. Layout helpers: `.split` (text and photo side by side), `.split-flip`, `.columns`, `.band` (dark band with the river graphic), `.statement` (large text).
-- **Repeating items**: portfolio project = copy one `article.project`; education = an `li` in `.timeline`, newest first; outreach and organizations = an `li` in `.rows`; skills = an `li` in `.skills`; home page links = an `a.panel` in `.panels`.
+- **Repeating items**: portfolio project = copy one `article.project`; paper = copy one `article.pub` (newest first); talk or award = an `li` in `.dated`, newest first; education or research path = an `li` in `.timeline`, newest first; outreach, roles and organizations = an `li` in `.rows`; courses = an `li` in `.course-list`; skills = an `li` in `.skills` or `.ticks`; home page links = an `a.panel` in `.panels` (the grid is laid out for six).
+- **Testimonials**: `#testimonials` on `teaching.html` has the `hidden` attribute until Jason supplies quotes. When adding real quotes, replace the examples and remove `hidden`. Use names only if Jason says he has permission.
+- **YouTube videos**: `.video-embed` with `data-youtube="VIDEO_ID"` shows a still and loads YouTube's privacy-enhanced player only when someone presses play. Copy the pattern from `portfolio.html`.
 - **Call to action**: every page except Contact and Home ends with the "Want to collaborate?" `.band`.
 
 ## Motion
@@ -30,7 +34,7 @@ This is Jason Aguirre's personal academic website. Jason is an aquatic ecologist
 - Keep the restrained, editorial look: rules and whitespace, not shadows or rounded cards.
 
 ## Images and videos
-- Each `<img>` sits inside an element with `data-file`, and most have `data-fallback` pointing to the old Wix copy. Videos also list Wix copies as extra `<source>` tags. Keep these until Jason confirms his own files are uploaded and the Wix site is gone, then remove them.
+- Each `<img>` sits inside an element with `data-file`. Most have `data-fallback` pointing to the old Wix copy (the Portfolio still falls back to YouTube's thumbnail). Photos marked `data-optional` disappear, and their section goes full width, until the file is added. Videos also list Wix copies as extra `<source>` tags. Keep these until Jason confirms his own files are uploaded and the Wix site is gone, then remove them.
 - Always write alt text that describes the photo. Header and panel background photos are decorative and use `alt=""`.
 - Keep videos short and small (under about 10 MB).
 

@@ -20,17 +20,28 @@
     el.textContent = new Date().getFullYear();
   });
 
-  /* ---------- Photos: use /images first, then the old Wix copy, then show which file to add ---------- */
-  document.querySelectorAll("img[data-fallback]").forEach(function (img) {
+  /* ---------- Photos ----------
+     Each photo tries its file in /images first, then the old Wix copy (data-fallback).
+     If both are missing: optional photos (data-optional) quietly disappear and their
+     section goes full width; other photos show a box naming the file to add. */
+  document.querySelectorAll("[data-file] img").forEach(function (img) {
     function onError() {
       var fallback = img.getAttribute("data-fallback");
       if (fallback) {
         img.removeAttribute("data-fallback");
         img.src = fallback;
+        return;
+      }
+      img.removeEventListener("error", onError);
+      var box = img.closest("[data-file]");
+      if (!box) return;
+      if (box.hasAttribute("data-optional")) {
+        var layout = box.closest(".split, .feature");
+        if (layout) layout.classList.add("no-photo");
+        if (box.classList.contains("panel-media")) { box.classList.add("is-missing"); }
+        else { box.remove(); }
       } else {
-        img.removeEventListener("error", onError);
-        var box = img.closest("[data-file]");
-        if (box) box.classList.add("is-missing");
+        box.classList.add("is-missing");
       }
     }
     img.addEventListener("error", onError);
@@ -65,7 +76,7 @@
       if (e.key === "Escape" && menu.classList.contains("is-open")) { setMenu(false); menuButton.focus(); }
     });
     menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
-    window.matchMedia("(min-width: 761px)").addEventListener("change", function (mq) { if (mq.matches) setMenu(false); });
+    window.matchMedia("(min-width: 981px)").addEventListener("change", function (mq) { if (mq.matches) setMenu(false); });
   }
 
   /* ---------- Headings that rise in word by word ---------- */
@@ -161,6 +172,25 @@
     video.preload = "auto";
     var p = video.play();
     if (p) p.catch(function () {});
+  });
+
+  /* ---------- Click-to-play YouTube videos ----------
+     Shows a still until someone presses play, then loads YouTube's
+     privacy-enhanced player. Without the script, the button links to YouTube. */
+  document.querySelectorAll("[data-youtube]").forEach(function (box) {
+    var button = box.querySelector(".play-button");
+    if (!button) return;
+    button.addEventListener("click", function (e) {
+      e.preventDefault();
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + box.getAttribute("data-youtube") + "?autoplay=1&rel=0";
+      frame.title = box.getAttribute("data-title") || "Video";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      box.innerHTML = "";
+      box.appendChild(frame);
+      frame.focus();
+    });
   });
 
   /* ---------- Visitor stats ---------- */
